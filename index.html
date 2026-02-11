@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VENU - One place that holds your entire event</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --orange: #FF7A33;
+            --red: #D63230;
+            --dark: #1A1D29;
+            --slate: #54627B;
+            --cream: #FFFBF7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: white;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 60px;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #FFF5ED 0%, #FFE8D9 100%);
+            padding: 40px 0 60px;
+            /* Changed from 0 to 60px */
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: visible;
+            /* Changed from hidden to visible */
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 122, 51, 0.12) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(-40px, 40px);
+            }
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--orange) 0%, var(--red) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(255, 77, 0, 0.3);
+        }
+
+        .logo-icon::after {
+            content: '✦';
+            color: white;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 82px;
+            font-weight: 800;
+            line-height: 1.05;
+            margin-bottom: 28px;
+            letter-spacing: -0.02em;
+        }
+
+        .tagline {
+            font-size: 28px;
+            color: var(--slate);
+            margin-bottom: 40px;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--orange) 0%, var(--red) 100%);
+            color: white;
+            padding: 18px 36px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 8px 24px rgba(255, 77, 0, 0.3);
+            transition: all 0.3s ease;
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-300%);
+            z-index: 10;
+        }
+
+        .hero-cta:hover {
+            transform: translateX(-300%) translateY(-2px);
+            box-shadow: 0 12px 32px rgba(255, 77, 0, 0.4);
+        }
+
+        /* Product Mockup */
+        .product-mockup {
+            animation: float-slow 6s ease-in-out infinite;
+        }
+
+        @keyframes float-slow {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .mockup-container {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .mockup-header {
+            background: linear-gradient(135deg, var(--dark) 0%, #2D3142 100%);
+            padding: 16px 20px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .mockup-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .mockup-content {
+            padding: 32px;
+            background: linear-gradient(180deg, #FAFAFA 0%, white 100%);
+        }
+
+        .mockup-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+            border: 1px solid #E5E5E5;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .mockup-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .mockup-title {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .mockup-badge {
+            background: linear-gradient(135deg, #FFE8D9 0%, #FFD4BA 100%);
+            color: var(--orange);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .mockup-timeline {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .timeline-item {
+            flex: 1;
+            height: 8px;
+            background: #E5E5E5;
+            border-radius: 4px;
+        }
+
+        .timeline-item.active {
+            background: linear-gradient(90deg, var(--orange) 0%, var(--red) 100%);
+        }
+
+        .mockup-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .stat-box {
+            background: #FEF8F3;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--orange);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--slate);
+            margin-top: 4px;
+        }
+
+        /* Problem */
+        .problem {
+            background: white;
+            padding: 120px 0;
+        }
+
+        h2 {
+            font-size: 64px;
+            font-weight: 800;
+            margin-bottom: 32px;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .solution h2 {
+            text-align: center;
+            background: linear-gradient(135deg, var(--orange) 0%, var(--red) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-intro {
+            font-size: 20px;
+            color: var(--slate);
+            margin-bottom: 10px;
+            max-width: 1000px;
+            line-height: 1;
+        }
+
+        .pain-points {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .pain-point {
+            background: linear-gradient(135deg, #FFF9F4 0%, #FFF5ED 100%);
+            padding: 40px;
+            border-radius: 20px;
+            font-size: 19px;
+            line-height: 1.6;
+            border: 2px solid rgba(255, 122, 51, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pain-point::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--orange) 0%, var(--red) 100%);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .pain-point:hover {
+            border-color: var(--orange);
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(255, 77, 0, 0.15);
+        }
+
+        .pain-point:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* Solution */
+        .solution {
+            background: linear-gradient(180deg, white 0%, #FEF8F3 100%);
+            padding: 120px 0;
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            margin-top: 60px;
+            align-items: center;
+        }
+
+        .solution-text h3 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 28px;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+        }
+
+        .solution-text p {
+            font-size: 21px;
+            color: var(--slate);
+            line-height: 1.7;
+        }
+
+        .solution-visual {
+            position: relative;
+        }
+
+        .floating-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            animation: float-card 4s ease-in-out infinite;
+        }
+
+        @keyframes float-card {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .floating-card h4 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .card-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #F0F0F0;
+        }
+
+        .card-item:last-child {
+            border-bottom: none;
+        }
+
+        .card-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--orange) 0%, var(--red) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        /* Features */
+        .features {
+            background: white;
+            padding: 120px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 80px;
+        }
+
+        .feature-block {
+            background: linear-gradient(135deg, #FFF9F4 0%, #FFF5ED 100%);
+            padding: 48px 40px;
+            border-radius: 24px;
+            border: 2px solid rgba(255, 122, 51, 0.08);
+            transition: all 0.4s ease;
+        }
+
+        .feature-block:hover {
+            border-color: var(--orange);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(255, 77, 0, 0.15);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--orange) 0%, var(--red) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 24px rgba(255, 77, 0, 0.3);
+        }
+
+        .feature-block h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        .feature-desc {
+            font-size: 16px;
+            color: var(--slate);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            font-size: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            color: var(--orange);
+            font-weight: 700;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        /* Why VENU */
+        .why-venu {
+            background: linear-gradient(135deg, var(--dark) 0%, #2D3142 100%);
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-venu::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            left: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 122, 51, 0.1) 0%, transparent 70%);
+        }
+
+        .why-venu h2 {
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+
+        .reasons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .reason {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 48px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px);
+            transition: all 0.4s ease;
+        }
+
+        .reason:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-8px);
+            border-color: rgba(255, 122, 51, 0.4);
+        }
+
+        .reason h4 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: white;
+            line-height: 1.3;
+        }
+
+        .reason p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.6;
+        }
+
+        /* Pricing */
+        .pricing {
+            background: white;
+            padding: 120px 0;
+        }
+
+        .pricing-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 80px;
+        }
+
+        .pricing-intro p {
+            font-size: 22px;
+            color: var(--slate);
+            margin-top: 20px;
+        }
+
+        .pricing-intro p:first-of-type {
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-bottom: 80px;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 48px 40px;
+            border-radius: 24px;
+            border: 2px solid #E5E5E5;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--orange);
+            transform: translateY(-8px);
+            box-shadow: 0 24px 60px rgba(255, 77, 0, 0.12);
+        }
+
+        .pricing-card.featured {
+            background: linear-gradient(135deg, var(--orange) 0%, var(--red) 100%);
+            color: white;
+            border: none;
+            box-shadow: 0 24px 60px rgba(255, 77, 0, 0.3);
+        }
+
+        .pricing-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            color: var(--red);
+            padding: 8px 24px;
+            border-radius: 24px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .plan-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .plan-price {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+
+        .plan-price span {
+            font-size: 18px;
+            font-weight: 400;
+            color: var(--slate);
+        }
+
+        .pricing-card.featured .plan-price span {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .plan-for {
+            font-size: 15px;
+            color: var(--slate);
+            margin-bottom: 32px;
+            line-height: 1.5;
+            min-height: 45px;
+        }
+
+        .pricing-card.featured .plan-for {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .plan-features {
+            list-style: none;
+        }
+
+        .plan-features li {
+            padding: 14px 0;
+            font-size: 15px;
+            line-height: 1.5;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .pricing-card.featured .plan-features li {
+            border-bottom-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .addons {
+            background: linear-gradient(135deg, #FFF9F4 0%, #FFF5ED 100%);
+            padding: 60px;
+            border-radius: 32px;
+        }
+
+        .addons h3 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+        .addon-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .addon-item {
+            background: white;
+            padding: 36px;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 122, 51, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .addon-item:hover {
+            border-color: var(--orange);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(255, 77, 0, 0.1);
+        }
+
+        .addon-item h4 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .addon-price {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--orange);
+            margin-bottom: 12px;
+        }
+
+        .addon-item p {
+            font-size: 15px;
+            color: var(--slate);
+            line-height: 1.6;
+        }
+
+        /* Closing */
+        .closing {
+            background: linear-gradient(135deg, #FFF9F4 0%, #FFE8D9 100%);
+            padding: 140px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .closing::before {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            right: -20%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(214, 50, 48, 0.1) 0%, transparent 70%);
+        }
+
+        .closing-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .closing h2 {
+            font-size: 64px;
+            margin-bottom: 36px;
+        }
+
+        .closing-text {
+            font-size: 26px;
+            margin-bottom: 24px;
+            line-height: 1.6;
+            color: #2D3142;
+        }
+
+        .closing-emphasis {
+            font-size: 32px;
+            font-weight: 700;
+            margin-top: 48px;
+            background: linear-gradient(135deg, var(--orange) 0%, var(--red) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @media (max-width: 1024px) {
+            h1 {
+                font-size: 56px;
+            }
+
+            h2 {
+                font-size: 48px;
+            }
+
+            .hero-grid,
+            .solution-grid,
+            .reasons {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid,
+            .pricing-grid,
+            .addon-grid,
+            .pain-points {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <section class="hero">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <div class="logo-text">VENU</div>
+            </div>
+
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1>One place that holds your entire event</h1>
+                    <p class="tagline">so you don't have to.</p>
+                </div>
+
+                <div class="product-mockup">
+                    <div class="mockup-container">
+                        <div class="mockup-header">
+                            <div class="mockup-dot"></div>
+                            <div class="mockup-dot"></div>
+                            <div class="mockup-dot"></div>
+                        </div>
+                        <div class="mockup-content">
+                            <div class="mockup-card">
+                                <div class="mockup-card-header">
+                                    <div class="mockup-title">Summer Conference 2026</div>
+                                    <div class="mockup-badge">Live</div>
+                                </div>
+                                <div class="mockup-timeline">
+                                    <div class="timeline-item active"></div>
+                                    <div class="timeline-item active"></div>
+                                    <div class="timeline-item active"></div>
+                                    <div class="timeline-item"></div>
+                                </div>
+                            </div>
+                            <div class="mockup-stats">
+                                <div class="stat-box">
+                                    <div class="stat-number">247</div>
+                                    <div class="stat-label">Attendees</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-number">18</div>
+                                    <div class="stat-label">Sessions</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-number">92%</div>
+                                    <div class="stat-label">On Track</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div> <!-- closing hero-grid -->
+        <a href="#" class="hero-cta">Start Planning →</a>
+        </div> <!-- closing container -->
+    </section>
+
+    <section class="problem">
+        <div class="container">
+            <h2>Your event shouldn't live in your head.</h2>
+            <p class="section-intro">If you plan meetups, conferences, internal events, or customer events by yourself
+                or in a small team,</p>
+            <p class="section-intro">you already know the reality:</p>
+
+            <div class="pain-points">
+                <div class="pain-point">Your event is spread across WhatsApp, spreadsheets, notes, calendars, and
+                    reminders</div>
+                <div class="pain-point">You're constantly worried you'll miss small but critical details</div>
+                <div class="pain-point">You end up double-checking everything because everything depends on what you
+                    remember</div>
+                <div class="pain-point">Too many details. One person responsible.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="solution">
+        <div class="container">
+            <h2>What VENU does</h2>
+
+            <div class="solution-grid">
+                <div class="solution-text">
+                    <h3>VENU takes the event out of your head.</h3>
+                    <p>It's a single, guided workspace built for business events - covering planning and live execution
+                        in the same system, with optional attendee interaction inside the event.</p>
+                    <p style="margin-top: 20px; font-weight: 600; color: var(--orange);">
+                        No tool-switching. No scattered information.<br />
+                        One place that holds the entire event.
+                    </p>
+                </div>
+
+                <div class="solution-visual">
+                    <div class="floating-card">
+                        <h4>Event Dashboard</h4>
+                        <div class="card-item">
+                            <div class="card-icon">✓</div>
+                            <div>Venue confirmed & deposit paid</div>
+                        </div>
+                        <div class="card-item">
+                            <div class="card-icon">✓</div>
+                            <div>Speakers finalized (12/12)</div>
+                        </div>
+                        <div class="card-item">
+                            <div class="card-icon">⏱</div>
+                            <div>Send attendee welcome pack</div>
+                        </div>
+                        <div class="card-item">
+                            <div class="card-icon">📅</div>
+                            <div>Final run-through in 3 days</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2>What you can do with VENU</h2>
+
+            <div class="features-grid">
+                <div class="feature-block">
+                    <div class="feature-icon">📋</div>
+                    <h3>Plan the event </h3>
+                    <p class="feature-desc">Everything you need to prepare, organized in one place.</p>
+                    <ul class="feature-list">
+                        <li>Define the event once</li>
+                        <li>Build an agenda</li>
+                        <li>Plan tasks and timelines</li>
+                        <li>See everything that needs to happen</li>
+                    </ul>
+                </div>
+
+                <div class="feature-block">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Run the event</h3>
+                    <p class="feature-desc">Stay on top of everything as the event happens live.</p>
+                    <ul class="feature-list">
+                        <li>Manage attendees and statuses</li>
+                        <li>See real-time event metrics</li>
+                        <li>Communicate without chaos</li>
+                        <li>Avoid last-minute surprises</li>
+                    </ul>
+                </div>
+
+                <div class="feature-block">
+                    <div class="feature-icon">🤝🏻</div>
+                    <h3>Let attendees interact</h3>
+                    <p class="feature-desc">No extra tools needed when you enable this for your attendees.</p>
+                    <ul class="feature-list">
+                        <li>Guests can view the agenda</li>
+                        <li>Add sessions to their calendar</li>
+                        <li>Message and schedule meetings</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-venu">
+        <div class="container">
+            <h2>Why planners choose VENU</h2>
+
+            <div class="reasons">
+                <div class="reason">
+                    <h4>One place. One event.</h4>
+                    <p>Everything related to the event is managed in one workspace - not across five tools.</p>
+                </div>
+                <div class="reason">
+                    <h4>Built around how events actually run.</h4>
+                    <p>Agendas, attendees, suppliers, inventory, and timelines are event-native - not generic tasks or
+                        docs.</p>
+                </div>
+                <div class="reason">
+                    <h4>From planning to the event itself.</h4>
+                    <p>You don't switch systems when the event starts. The same workspace supports you before and during
+                        the event.</p>
+                </div>
+                <!-- <div class="reason">
+                    <h4>Less manual work as the event moves.</h4>
+                    <p>Automations trigger based on attendee and event status - fewer follow-ups, fewer things to remember.</p>
+                </div> -->
+                <div class="reason">
+                    <h4>Made for people doing this alone or in small teams.</h4>
+                    <p>No enterprise workflows. No heavy onboarding. Just what you need to run an event without dropping
+                        balls.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing">
+        <div class="container">
+            <div class="pricing-intro">
+                <h2>Simple pricing</h2>
+                <p>Pricing per Event.</p>
+                <p>No subscriptions. No per-ticket fees. Pay only when you run an event.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="plan-name">Event Lite</div>
+                    <div class="plan-price">$149<span> / event</span></div>
+                    <div class="plan-for">Best for: simple events, small teams, first-time use</div>
+                    <ul class="plan-features">
+                        <li><strong>Planning:</strong> Event definition, Agenda, Task Gantt, TODO list</li>
+                        <li><strong>Execution (basic):</strong> Attendee list + attendee details + high-level statistics</li>
+                        <li>Fixed attendee fields & statuses</li>
+                        <li><strong>Attendee-facing view:</strong> agenda + add to calendar</li>
+                    </ul>
+                </div>
+            
+                <div class="pricing-card featured">
+                    <div class="plan-name">Event Pro</div>
+                    <div class="plan-price">$349<span> / event</span></div>
+                    <div class="plan-for">Best for: planners running events professionally who need control + automation</div>
+                    <ul class="plan-features">
+                        <li><strong>Everything in Lite, plus:</strong></li>
+                        <li><strong>Attendee manager (full):</strong> advanced statistics + ability to edit fields & statuses</li>
+                        <li><strong>Funnel builder:</strong> automate actions by attendee status</li>
+                        <li><strong>Supplier & Inventory manager</strong></li>
+                        <li><strong>Meeting platform:</strong> attendees message + schedule</li>
+                        <li><strong>Full attendee-facing app</strong></li>
+                    </ul>
+                </div>
+            
+                <div class="pricing-card">
+                    <div class="plan-name">Event Experience</div>
+                    <div class="plan-price">$599<span> / event</span></div>
+                    <div class="plan-for">Best for: events where the attendee experience and connections are the product</div>
+                    <ul class="plan-features">
+                        <li><strong>Everything in Pro, plus:</strong></li>
+                        <li><strong>Full funnel automation</strong> + merch sending</li>
+                        <li><strong>Choice of meeting platform:</strong> Open or Matchmaking</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="addons">
+                <h3>Optional Add-Ons (per event)</h3>
+                <div class="addon-grid">
+                    <div class="addon-item">
+                        <h4>Merch sending automation</h4>
+                        <div class="addon-price">$149</div>
+                        <p>Trigger merch delivery via funnels, connected to inventory + delivery provider (for Pro+)</p>
+                    </div>
+                    <div class="addon-item">
+                        <h4>Extended event access</h4>
+                        <div class="addon-price">$79</div>
+                        <p>Keep the event workspace open beyond event day (post-event days)</p>
+                    </div>
+                    <div class="addon-item">
+                        <h4>Event branding</h4>
+                        <div class="addon-price">$99</div>
+                        <p>Apply event look & feel to the attendee experience</p>
+                    </div>
+                    <div class="addon-item">
+                        <h4>Attendee page branding</h4>
+                        <div class="addon-price">$49</div>
+                        <p>Allow attendees to brand their own page (company/logo/profile)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="closing">
+        <div class="container">
+            <div class="closing-content">
+                <h2>The bottom line</h2>
+                <p class="closing-text">VENU doesn't add another tool to your stack. It replaces the stack - <br /> and
+                    takes the event out of your head.</p>
+                <p class="closing-emphasis">So planning feels calmer, execution feels clearer,<br /> and running an
+                    event doesn't feel overwhelming anymore.</p>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>
